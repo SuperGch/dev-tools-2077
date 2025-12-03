@@ -1,0 +1,15 @@
+{
+  "name": "devtools-2077",
+  "version": "1.0.0",
+  "description": "DEV TOOLS 2077 - 赛博朋克开发者工具箱",
+  "author": "老王",
+  "license": "MIT",
+  "scripts": {
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "build": "tauri build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.9.4"
+  }
+}

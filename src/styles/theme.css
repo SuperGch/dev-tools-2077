@@ -1,0 +1,282 @@
+/**
+ * DevTools 2077 - 主题样式
+ *
+ * CSS变量定义 + 全局基础样式
+ * 赛博朋克风格：深色主题 + 霓虹点缀
+ */
+
+/* ==================== CSS变量定义 ==================== */
+:root {
+    /* 背景色 */
+    --bg-primary: #0a0a0a;
+    --bg-secondary: #1a1a1a;
+    --bg-elevated: #242424;
+
+    /* 霓虹色（点缀用，不要滥用！） */
+    --neon-blue: #00d4ff;
+    --neon-green: #00ff9f;
+    --neon-purple: #b24bf3;
+
+    /* 文本色 */
+    --text-primary: #ffffff;
+    --text-secondary: #9aa0a6;
+    --text-disabled: #555555;
+
+    /* 边框色 */
+    --border-default: rgba(0, 212, 255, 0.2);
+    --border-hover: rgba(0, 212, 255, 0.4);
+    --border-active: rgba(0, 212, 255, 0.6);
+
+    /* 阴影 */
+    --shadow-neon: 0 0 10px rgba(0, 212, 255, 0.3);
+    --shadow-neon-strong: 0 0 15px rgba(0, 212, 255, 0.5);
+    --shadow-neon-green: 0 0 10px rgba(0, 255, 159, 0.3);
+    --shadow-elevation: 0 4px 12px rgba(0, 0, 0, 0.5);
+
+    /* 间距 */
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+    --spacing-xxl: 48px;
+
+    /* 圆角 */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+
+    /* 字体 */
+    --font-mono: 'JetBrains Mono', 'Fira Code', 'Consolas', 'Monaco', monospace;
+    --font-system: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+
+    /* 过渡时长 */
+    --transition-fast: 0.15s;
+    --transition-normal: 0.3s;
+    --transition-slow: 0.5s;
+}
+
+/* ==================== 全局Reset ==================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ==================== Body基础样式 ==================== */
+body {
+    font-family: var(--font-system);
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-primary);
+    background: var(--bg-primary);
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* 禁用文本选择，App不应该让用户选中UI文本 */
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* 输入框允许文本选择 */
+input, textarea, [contenteditable="true"] {
+    user-select: text;
+    -webkit-user-select: text;
+}
+
+/* ==================== 滚动条样式（赛博朋克风格） ==================== */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+    border-radius: var(--radius-sm);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-default);
+    border-radius: var(--radius-sm);
+    transition: background var(--transition-fast);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--border-hover);
+    box-shadow: var(--shadow-neon);
+}
+
+::-webkit-scrollbar-thumb:active {
+    background: var(--border-active);
+}
+
+/* ==================== 选中文本样式 ==================== */
+::selection {
+    background: var(--neon-blue);
+    color: var(--bg-primary);
+}
+
+::-moz-selection {
+    background: var(--neon-blue);
+    color: var(--bg-primary);
+}
+
+/* ==================== 焦点样式 ==================== */
+:focus {
+    outline: none;
+}
+
+:focus-visible {
+    outline: 2px solid var(--neon-blue);
+    outline-offset: 2px;
+}
+
+/* ==================== 通用实用类 ==================== */
+.neon {
+    color: var(--neon-blue);
+    text-shadow: var(--shadow-neon);
+}
+
+.neon-green {
+    color: var(--neon-green);
+    text-shadow: var(--shadow-neon-green);
+}
+
+.neon-purple {
+    color: var(--neon-purple);
+    text-shadow: 0 0 10px rgba(178, 75, 243, 0.3);
+}
+
+/* 文本截断 */
+.truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* 隐藏元素 */
+.hidden {
+    display: none !important;
+}
+
+/* 视觉隐藏（保留可访问性） */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+/* ==================== 动画关键帧 ==================== */
+@keyframes glow {
+    0%, 100% {
+        box-shadow: var(--shadow-neon);
+    }
+    50% {
+        box-shadow: var(--shadow-neon-strong);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ==================== 代码样式（预格式化文本） ==================== */
+code, pre {
+    font-family: var(--font-mono);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-sm);
+}
+
+code {
+    padding: 2px 6px;
+    font-size: 0.9em;
+}
+
+pre {
+    padding: var(--spacing-md);
+    overflow-x: auto;
+    line-height: 1.5;
+}
+
+pre code {
+    background: none;
+    border: none;
+    padding: 0;
+}
+
+/* ==================== 链接样式 ==================== */
+a {
+    color: var(--neon-blue);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+a:hover {
+    color: var(--neon-green);
+    text-shadow: var(--shadow-neon);
+}
+
+a:active {
+    color: var(--neon-purple);
+}
+
+/* ==================== 标题样式 ==================== */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    line-height: 1.3;
+    margin-bottom: var(--spacing-sm);
+}
+
+h1 { font-size: 2em; }
+h2 { font-size: 1.5em; }
+h3 { font-size: 1.25em; }
+h4 { font-size: 1.1em; }
+h5 { font-size: 1em; }
+h6 { font-size: 0.9em; }
+
+/* ==================== 段落样式 ==================== */
+p {
+    margin-bottom: var(--spacing-md);
+}
+
+/* ==================== 列表样式 ==================== */
+ul, ol {
+    padding-left: var(--spacing-lg);
+    margin-bottom: var(--spacing-md);
+}
+
+li {
+    margin-bottom: var(--spacing-xs);
+}
+
+/* ==================== 分隔线 ==================== */
+hr {
+    border: none;
+    border-top: 1px solid var(--border-default);
+    margin: var(--spacing-lg) 0;
+}

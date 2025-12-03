@@ -1,0 +1,400 @@
+/**
+ * DevTools 2077 - 布局样式
+ *
+ * Sidebar + Workspace 固定布局
+ * 类似VSCode/Raycast的经典侧边栏布局
+ */
+
+/* ==================== 应用容器 ==================== */
+#app {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+}
+
+/* ==================== 侧边栏 ==================== */
+#sidebar {
+    width: 260px;
+    min-width: 260px;
+    height: 100vh;
+    background: var(--bg-secondary);
+    border-right: 1px solid var(--border-default);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* 侧边栏头部 */
+.sidebar__header {
+    padding: var(--spacing-lg);
+    padding-top: calc(var(--spacing-lg) + 28px); /* 为macOS红绿灯按钮留空间 */
+    border-bottom: 1px solid var(--border-default);
+    background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+    cursor: grab;
+    user-select: none;
+}
+
+.sidebar__header:active {
+    cursor: grabbing;
+}
+
+.sidebar__logo {
+    font-size: 1.5em;
+    font-weight: 700;
+    margin-bottom: var(--spacing-xs);
+    font-family: var(--font-mono);
+}
+
+.sidebar__logo .neon {
+    animation: glow 2s ease-in-out infinite;
+}
+
+.sidebar__tagline {
+    font-size: 0.85em;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+/* 侧边栏导航 */
+.sidebar__nav {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;  /* 菜单项间距 */
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: var(--spacing-md) 0;
+}
+
+/* 侧边栏底部 */
+.sidebar__footer {
+    padding: var(--spacing-md);
+    border-top: 1px solid var(--border-default);
+    text-align: center;
+}
+
+.sidebar__version {
+    font-size: 0.8em;
+    color: var(--text-disabled);
+    font-family: var(--font-mono);
+}
+
+/* ==================== 导航项样式 ==================== */
+.nav-item {
+    display: flex;
+    align-items: center;
+    padding: var(--spacing-sm) var(--spacing-lg);
+    margin: 0 var(--spacing-sm);
+    border: 1px solid transparent;  /* 透明border占位，防止hover时抖动 */
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    user-select: none;
+    animation: slideIn 0.3s ease-out;
+}
+
+.nav-item__icon {
+    font-size: 1.2em;
+    margin-right: var(--spacing-sm);
+    flex-shrink: 0;
+}
+
+.nav-item__label {
+    flex: 1;
+    font-size: 0.95em;
+    color: var(--text-secondary);
+    transition: color var(--transition-fast);
+}
+
+.nav-item:hover {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-hover);
+    box-shadow: var(--shadow-neon);
+}
+
+.nav-item:hover .nav-item__label {
+    color: var(--text-primary);
+}
+
+.nav-item.active {
+    background: rgba(0, 212, 255, 0.1);
+    border: 1px solid var(--neon-blue);
+    box-shadow: var(--shadow-neon);
+}
+
+.nav-item.active .nav-item__label {
+    color: var(--neon-blue);
+    font-weight: 600;
+}
+
+/* ==================== 导航分组 ==================== */
+.nav-group {
+    margin: var(--spacing-sm) 0;
+}
+
+.nav-group__header {
+    display: flex;
+    align-items: center;
+    padding: var(--spacing-sm) var(--spacing-lg);
+    margin: 0 var(--spacing-sm);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    user-select: none;
+    transition: background var(--transition-fast);
+}
+
+.nav-group__header:hover {
+    background: var(--bg-elevated);
+}
+
+.nav-group__icon {
+    font-size: 1.1em;
+    margin-right: var(--spacing-sm);
+}
+
+.nav-group__label {
+    flex: 1;
+    font-size: 0.85em;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.nav-group__arrow {
+    color: var(--text-disabled);
+    transition: transform var(--transition-fast);
+}
+
+/* 分组折叠动画 */
+.nav-group__children {
+    max-height: 1000px;
+    overflow: hidden;
+    transition: max-height var(--transition-normal) ease-out,
+                opacity var(--transition-normal) ease-out;
+    opacity: 1;
+}
+
+.nav-group.collapsed .nav-group__children {
+    max-height: 0;
+    opacity: 0;
+}
+
+.nav-group.collapsed .nav-group__arrow {
+    transform: rotate(-90deg);
+}
+
+.nav-group__children .nav-item {
+    padding-left: calc(var(--spacing-lg) + 1.2em + var(--spacing-sm));
+}
+
+/* ==================== 工作区 ==================== */
+#workspace {
+    flex: 1;
+    height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background: var(--bg-primary);
+    position: relative;
+}
+
+/* 工作区顶部拖动区域 - 视觉占位，事件穿透到workspace */
+#workspace::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 50px;
+    z-index: 100;
+    pointer-events: none; /* 让鼠标事件穿透到下层workspace元素 */
+}
+
+.workspace {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: var(--spacing-xl);
+    padding-top: calc(var(--spacing-xl) + 28px); /* 为拖动区域留空间 */
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* 工作区头部 */
+.workspace__header {
+    margin-bottom: var(--spacing-xl);
+}
+
+.workspace__title {
+    display: flex;
+    align-items: center;
+    font-size: 2em;
+    font-weight: 700;
+    margin-bottom: var(--spacing-sm);
+    color: var(--text-primary);
+}
+
+.workspace__icon {
+    font-size: 1.2em;
+    margin-right: var(--spacing-md);
+}
+
+.workspace__desc {
+    font-size: 0.95em;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+/* 工作区内容区域 */
+.workspace__section {
+    margin-bottom: var(--spacing-xl);
+}
+
+.workspace__section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-md);
+}
+
+.workspace__section-header h3 {
+    font-size: 1.1em;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.workspace__section-actions {
+    display: flex;
+    gap: var(--spacing-sm);
+}
+
+/* 输入/输出框 */
+.workspace__input,
+.workspace__output {
+    width: 100%;
+    min-height: 200px;
+    padding: var(--spacing-md);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    line-height: 1.6;
+    resize: vertical;
+    transition: all var(--transition-fast);
+}
+
+.workspace__input:focus,
+.workspace__output:focus {
+    border-color: var(--neon-blue);
+    box-shadow: var(--shadow-neon);
+    outline: none;
+}
+
+.workspace__input::placeholder {
+    color: var(--text-disabled);
+}
+
+.workspace__output {
+    background: var(--bg-elevated);
+}
+
+/* 操作按钮区域 */
+.workspace__actions {
+    display: flex;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-xl);
+    flex-wrap: wrap;
+}
+
+/* 状态栏 */
+.workspace__statusbar {
+    margin-top: auto;
+    padding: var(--spacing-md);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9em;
+    min-height: 48px;
+}
+
+.status-text {
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+}
+
+.status-text--success {
+    color: var(--neon-green);
+}
+
+.status-text--error {
+    color: #ff4757;
+}
+
+.status-text--warning {
+    color: #ffa502;
+}
+
+.status-text--loading {
+    color: var(--neon-blue);
+}
+
+.status-text--loading::after {
+    content: '...';
+    animation: dots 1.5s steps(4, end) infinite;
+}
+
+@keyframes dots {
+    0%, 20% { content: '.'; }
+    40% { content: '..'; }
+    60%, 100% { content: '...'; }
+}
+
+.status-meta {
+    color: var(--text-disabled);
+    font-size: 0.85em;
+}
+
+/* ==================== 响应式布局 ==================== */
+@media (max-width: 768px) {
+    #sidebar {
+        width: 200px;
+        min-width: 200px;
+    }
+
+    .workspace {
+        padding: var(--spacing-lg);
+    }
+
+    .workspace__title {
+        font-size: 1.5em;
+    }
+}
+
+@media (max-width: 480px) {
+    #sidebar {
+        position: absolute;
+        z-index: 1000;
+        transform: translateX(-100%);
+        transition: transform var(--transition-normal);
+    }
+
+    #sidebar.open {
+        transform: translateX(0);
+    }
+
+    .workspace {
+        padding: var(--spacing-md);
+    }
+}
