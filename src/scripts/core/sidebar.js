@@ -18,6 +18,19 @@ const Sidebar = {
         { id: 'timestamp', label: '时间戳', icon: 'clock', description: '双向转换' },
         { id: 'regex', label: '正则测试', icon: 'magnifyingGlass', description: '匹配测试' },
         { id: 'beautify', label: '代码美化', icon: 'sparkles', description: '多语言支持' },
+        { id: 'textprocessor', label: '文本处理', icon: 'documentText', description: '去重/排序/统计' },
+        { id: 'uuid', label: 'UUID生成', icon: 'key', description: '批量UUID v4' },
+        { id: 'color', label: '颜色转换', icon: 'swatch', description: 'HEX/RGB/HSL' },
+        { id: 'radix', label: '进制转换', icon: 'calculator', description: '二/八/十/十六进制' },
+        { id: 'imagebase64', label: '图片Base64', icon: 'photo', description: '图片与Base64互转' },
+        { id: 'qrcode', label: '二维码', icon: 'qrCode', description: '生成二维码' },
+        // ========== 新增工具 ==========
+        { id: 'jwt', label: 'JWT解析', icon: 'identification', description: '解析JWT Token' },
+        { id: 'password', label: '密码生成', icon: 'lockClosed', description: '安全随机密码' },
+        { id: 'sql', label: 'SQL格式化', icon: 'circleStack', description: 'SQL美化压缩' },
+        { id: 'diff', label: 'Diff对比', icon: 'arrowsRightLeft', description: '文本差异对比' },
+        { id: 'imagecompress', label: '图片压缩', icon: 'photo', description: '压缩和格式转换' },
+        // ==============================
         { id: 'history', label: '历史记录', icon: 'clockRewind', description: '操作历史' },
     ],
 

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <!-- 背景渐变 -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#1e2a3a"/>
+      <stop offset="100%" style="stop-color:#0d1520"/>
+    </linearGradient>
+
+    <!-- 蓝色玻璃填充 - 半透明 -->
+    <linearGradient id="blueGlassFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#00d4ff; stop-opacity:0.85"/>
+      <stop offset="100%" style="stop-color:#00a0cc; stop-opacity:0.7"/>
+    </linearGradient>
+
+    <!-- 绿色玻璃填充 - 半透明 -->
+    <linearGradient id="greenGlassFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#00ff9f; stop-opacity:0.85"/>
+      <stop offset="100%" style="stop-color:#00cc7a; stop-opacity:0.7"/>
+    </linearGradient>
+
+    <!-- 边缘高光 -->
+    <linearGradient id="edgeHighlight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#ffffff; stop-opacity:0.7"/>
+      <stop offset="50%" style="stop-color:#ffffff; stop-opacity:0.2"/>
+      <stop offset="100%" style="stop-color:#ffffff; stop-opacity:0.05"/>
+    </linearGradient>
+
+    <!-- 柔和阴影 -->
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+
+  <!-- 背景 -->
+  <rect x="16" y="16" width="480" height="480" rx="96" ry="96" fill="url(#bgGrad)"/>
+
+  <!-- 左括号 < -->
+  <g filter="url(#softShadow)">
+    <path d="M 168 160 L 88 256 L 168 352"
+          fill="none" stroke="url(#blueGlassFill)" stroke-width="44"
+          stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 168 160 L 88 256 L 168 352"
+          fill="none" stroke="url(#edgeHighlight)" stroke-width="46"
+          stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
+  </g>
+
+  <!-- 右括号 > -->
+  <g filter="url(#softShadow)">
+    <path d="M 344 160 L 424 256 L 344 352"
+          fill="none" stroke="url(#blueGlassFill)" stroke-width="44"
+          stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 344 160 L 424 256 L 344 352"
+          fill="none" stroke="url(#edgeHighlight)" stroke-width="46"
+          stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
+  </g>
+
+  <!-- 斜杠 / -->
+  <g filter="url(#softShadow)">
+    <line x1="292" y1="140" x2="220" y2="372"
+          stroke="url(#greenGlassFill)" stroke-width="44" stroke-linecap="round"/>
+    <line x1="292" y1="140" x2="220" y2="372"
+          stroke="url(#edgeHighlight)" stroke-width="46" stroke-linecap="round" opacity="0.5"/>
+  </g>
+</svg>

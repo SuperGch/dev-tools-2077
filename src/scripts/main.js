@@ -22,11 +22,23 @@ import HashTool from './tools/hash.js';
 import TimestampTool from './tools/timestamp.js';
 import RegexTool from './tools/regex.js';
 import BeautifyTool from './tools/beautify.js';
+import TextProcessorTool from './tools/textprocessor.js';
+import UUIDTool from './tools/uuid.js';
+import ColorTool from './tools/color.js';
+import RadixTool from './tools/radix.js';
+import ImageBase64Tool from './tools/imagebase64.js';
+import QRCodeTool from './tools/qrcode.js';
+import JWTTool from './tools/jwt.js';
+import PasswordTool from './tools/password.js';
+import SQLTool from './tools/sql.js';
+import DiffTool from './tools/diff.js';
+import ImageCompressTool from './tools/imagecompress.js';
 
 // ==================== 功能模块 ====================
 import Shortcuts from './features/shortcuts.js';
 import ClipboardManager from './features/clipboard.js';
 import FileDropHandler from './features/filedrop.js';
+import CommandPalette from './features/commandpalette.js';
 
 /**
  * DevTools 2077 主应用
@@ -107,7 +119,18 @@ class DevToolsApp {
             HashTool,
             TimestampTool,
             RegexTool,
-            BeautifyTool
+            BeautifyTool,
+            TextProcessorTool,
+            UUIDTool,
+            ColorTool,
+            RadixTool,
+            ImageBase64Tool,
+            QRCodeTool,
+            JWTTool,
+            PasswordTool,
+            SQLTool,
+            DiffTool,
+            ImageCompressTool
         ];
 
         ToolRegistry.registerAll(allTools);
@@ -142,6 +165,9 @@ class DevToolsApp {
 
         // 文件拖拽
         FileDropHandler.init();
+
+        // 命令面板
+        CommandPalette.init();
 
         // Tauri 窗口拖动
         this.initWindowDrag();

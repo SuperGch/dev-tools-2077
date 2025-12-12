@@ -1,4 +1,4 @@
-use tauri::{Manager, menu::{Menu, MenuItem}, tray::{TrayIconBuilder, TrayIconEvent}};
+use tauri::{Manager, menu::{Menu, MenuItem}, tray::{TrayIconBuilder, TrayIconEvent, MouseButton, MouseButtonState}};
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
@@ -16,21 +16,30 @@ pub fn run() {
       }
 
       // 创建系统托盘菜单
-      let show_item = MenuItem::with_id(app, "show", "显示窗口", true, None::<&str>)?;
+      let toggle_item = MenuItem::with_id(app, "toggle", "显示窗口", true, None::<&str>)?;
       let quit_item = MenuItem::with_id(app, "quit", "退出", true, None::<&str>)?;
-      let menu = Menu::with_items(app, &[&show_item, &quit_item])?;
+      let menu = Menu::with_items(app, &[&toggle_item, &quit_item])?;
+
+      // 克隆 toggle_item 用于闭包
+      let toggle_item_clone = toggle_item.clone();
 
       // 创建系统托盘图标
       let _tray = TrayIconBuilder::new()
         .menu(&menu)
+        .show_menu_on_left_click(false)  // 禁止左键点击显示菜单，左键用于切换窗口
         .icon(app.default_window_icon().unwrap().clone())
         .tooltip("DEV TOOLS 2077")
         .on_menu_event(|app, event| {
           match event.id.as_ref() {
-            "show" => {
+            "toggle" => {
               if let Some(window) = app.get_webview_window("main") {
-                let _ = window.show();
-                let _ = window.set_focus();
+                let is_visible = window.is_visible().unwrap_or(false);
+                if is_visible {
+                  let _ = window.hide();
+                } else {
+                  let _ = window.show();
+                  let _ = window.set_focus();
+                }
               }
             }
             "quit" => {
@@ -39,18 +48,30 @@ pub fn run() {
             _ => {}
           }
         })
-        .on_tray_icon_event(|tray, event| {
-          if let TrayIconEvent::Click { button, .. } = event {
-            // 左键点击托盘图标显示/隐藏窗口
-            if button == tauri::tray::MouseButton::Left {
-              if let Some(app) = tray.app_handle().get_webview_window("main") {
-                if app.is_visible().unwrap_or(false) {
-                  let _ = app.hide();
-                } else {
-                  let _ = app.show();
-                  let _ = app.set_focus();
+        .on_tray_icon_event(move |tray, event| {
+          if let TrayIconEvent::Click { button, button_state, .. } = event {
+            match (button, button_state) {
+              // 左键释放：切换窗口显示/隐藏
+              (MouseButton::Left, MouseButtonState::Up) => {
+                if let Some(window) = tray.app_handle().get_webview_window("main") {
+                  let is_visible = window.is_visible().unwrap_or(false);
+                  if is_visible {
+                    let _ = window.hide();
+                  } else {
+                    let _ = window.show();
+                    let _ = window.set_focus();
+                  }
                 }
               }
+              // 右键按下：更新菜单文字
+              (MouseButton::Right, MouseButtonState::Down) => {
+                if let Some(window) = tray.app_handle().get_webview_window("main") {
+                  let is_visible = window.is_visible().unwrap_or(false);
+                  let text = if is_visible { "隐藏窗口" } else { "显示窗口" };
+                  let _ = toggle_item_clone.set_text(text);
+                }
+              }
+              _ => {}
             }
           }
         })
